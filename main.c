@@ -42,7 +42,6 @@ static u32 xorshift() {
 static u8 grid[ROWS][COLS];
 static u8 next[ROWS][COLS];
 static u8 age[ROWS][COLS]; // how many generations a cell has been alive
-static bool initialized = false;
 static f64 timer = 0;
 
 static void init() {
@@ -52,7 +51,6 @@ static void init() {
       age[y][x] = 0;
     }
   }
-  initialized = true;
 }
 
 static i32 count_neighbors(i32 cy, i32 cx) {
@@ -97,7 +95,7 @@ void tick(f64 dt) {
   f64 w = canvas_width();
   f64 h = canvas_height();
 
-  if (!initialized)
+  if (timer == 0)
     init();
 
   timer += dt;

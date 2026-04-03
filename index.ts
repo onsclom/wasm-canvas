@@ -63,13 +63,9 @@ function tick() {
   lastTime = now;
 
   const rect = canvas.getBoundingClientRect();
-  const newW = rect.width * devicePixelRatio;
-  const newH = rect.height * devicePixelRatio;
-  if (canvas.width !== newW || canvas.height !== newH) {
-    canvas.width = newW;
-    canvas.height = newH;
-    ctx!.scale(devicePixelRatio, devicePixelRatio);
-  }
+  canvas.width = rect.width * devicePixelRatio;
+  canvas.height = rect.height * devicePixelRatio;
+  ctx!.scale(devicePixelRatio, devicePixelRatio);
 
   wasmExports.tick(dt);
   requestAnimationFrame(tick);
